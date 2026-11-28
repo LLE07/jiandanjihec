@@ -140,13 +140,23 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="jiandanjihec.cpp" />
-    <ClCompile Include="QuestionBank.cpp" />
+    <ClCompile Include="Shape.cpp" />
+    <ClCompile Include="SquareItem.cpp" />
+    <ClCompile Include="RectangleItem.cpp" />
+    <ClCompile Include="CircleItem.cpp" />
     <ClCompile Include="Triangleltem.cpp" />
+    <ClCompile Include="TrapezoidItem.cpp" />
+    <ClCompile Include="QuestionBank.cpp" />
+    <ClCompile Include="jiandanjihec.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="QuestionBank.h" />
+    <ClInclude Include="Shape.h" />
+    <ClInclude Include="SquareItem.h" />
+    <ClInclude Include="RectangleItem.h" />
+    <ClInclude Include="CircleItem.h" />
     <ClInclude Include="TriangleItem.h" />
+    <ClInclude Include="TrapezoidItem.h" />
+    <ClInclude Include="QuestionBank.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
