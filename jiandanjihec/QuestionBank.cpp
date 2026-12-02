@@ -166,7 +166,7 @@ void QuestionBank::showAllQuestions() const
         printQuestionDetail(order - 1);   // 下标从 0 开始
     }
 }
-// 单独抽出来，是因为“一次全看”和“逐题翻看”都要用它，避免写两遍
+
 void QuestionBank::printQuestionDetail(int index) const
 {
     if (index < 0 || index >= (int)m_shapes.size())
@@ -199,7 +199,7 @@ void QuestionBank::reviewQuestions() const
         return;
     }
 
-    int index = 0;                     // 当前看到第几题（从 0 开始数）
+    int index = 0;                     // 当前看到第几题
     while (true)
     {
         cout << endl;
