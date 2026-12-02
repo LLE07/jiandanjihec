@@ -147,6 +147,7 @@
     <ClCompile Include="Triangleltem.cpp" />
     <ClCompile Include="TrapezoidItem.cpp" />
     <ClCompile Include="QuestionBank.cpp" />
+    <ClCompile Include="UserManager.cpp" />
     <ClCompile Include="jiandanjihec.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -157,6 +158,7 @@
     <ClInclude Include="TriangleItem.h" />
     <ClInclude Include="TrapezoidItem.h" />
     <ClInclude Include="QuestionBank.h" />
+    <ClInclude Include="UserManager.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -1,23 +1,26 @@
 #pragma once
 #include "Shape.h"
 
-// 长方形子类（公有继承 Shape）
+// 长方形子类
 class RectangleItem : public Shape
 {
 private:
-    double m_length;   // 长
-    double m_width;    // 宽
+    double m_length;   
+    double m_width;    
 
 public:
     RectangleItem();
     virtual ~RectangleItem();
 
-    // 实现基类纯虚函数（多态）
-    void randomGenerate();              // 随机生成长、宽(1~20)
-    double calArea() const;             // 面积 = 长 x 宽
-    double calPerimeter() const;        // 周长 = 2 x (长 + 宽)
+    void randomGenerate();              // 随机生成长、宽
+    double calArea() const;             
+    double calPerimeter() const;        
     void printInfo() const;
     const char* getTypeName() const;
+
+    // 文件存取
+    void save(ofstream& out) const;
+    void load(istream& in);
 
     // 子类特有接口
     double getLength() const;

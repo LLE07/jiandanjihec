@@ -28,10 +28,16 @@ double RectangleItem::calPerimeter() const
     return 2 * (m_length + m_width);
 }
 
+// 打印题目
 void RectangleItem::printInfo() const
 {
+    cout << endl;
+    cout << "   +------------------+" << endl;
+    cout << "   |                  |" << endl;
+    cout << "   |                  |" << endl;
+    cout << "   +------------------+" << endl;
     cout << "【长方形】长 = " << m_length << "，宽 = " << m_width << endl;
-    cout << "请你计算这个长方形的面积和周长：" << endl;
+    cout << "请你算一算：这个长方形的面积是多少？周长是多少？" << endl;
 }
 
 const char* RectangleItem::getTypeName() const
@@ -46,4 +52,17 @@ double RectangleItem::getLength() const
 double RectangleItem::getWidth() const
 {
     return m_width;
+}
+
+// 文件存取
+void RectangleItem::save(ofstream& out) const
+{
+    out << "RECTANGLE " << m_length << ' ' << m_width << ' ';
+    saveBase(out);
+}
+
+void RectangleItem::load(istream& in)
+{
+    in >> m_length >> m_width;   // 读回长和宽
+    loadBase(in);
 }

@@ -2,7 +2,6 @@
 #include <cstdlib>
 using namespace std;
 
-// 本实验统一取圆周率 = 3.14
 const double PI = 3.14;
 
 CircleItem::CircleItem() : Shape(), m_radius(0.0)
@@ -32,8 +31,15 @@ double CircleItem::calPerimeter() const
 
 void CircleItem::printInfo() const
 {
-    cout << "【圆形】半径 = " << m_radius << "（圆周率取 3.14 计算）" << endl;
-    cout << "请你计算这个圆形的面积和周长：" << endl;
+    cout << endl;
+    cout << "          .-------." << endl;
+    cout << "        /           \\" << endl;
+    cout << "       |             |" << endl;
+    cout << "       |             |" << endl;
+    cout << "        \\           /" << endl;
+    cout << "          '-------'" << endl;
+    cout << "【圆形】半径 = " << m_radius << "（圆周率 π 取 3.14 来算）" << endl;
+    cout << "请你算一算：这个圆形的面积是多少？周长是多少？" << endl;
 }
 
 const char* CircleItem::getTypeName() const
@@ -44,4 +50,17 @@ const char* CircleItem::getTypeName() const
 double CircleItem::getRadius() const
 {
     return m_radius;
+}
+
+// 文件存取
+void CircleItem::save(ofstream& out) const
+{
+    out << "CIRCLE " << m_radius << ' ';
+    saveBase(out);
+}
+
+void CircleItem::load(istream& in)
+{
+    in >> m_radius;    // 读回半径
+    loadBase(in);
 }

@@ -1,7 +1,7 @@
 #pragma once
 #include "Shape.h"
 
-// 圆形子类（公有继承 Shape）
+// 圆形子类
 class CircleItem : public Shape
 {
 private:
@@ -11,12 +11,15 @@ public:
     CircleItem();
     virtual ~CircleItem();
 
-    // 实现基类纯虚函数（多态）
-    void randomGenerate();              // 随机生成半径(1-10)
-    double calArea() const;             // 面积 = 3.14 x 半径^2
-    double calPerimeter() const;        // 周长 = 2 x 3.14 x 半径
+    void randomGenerate();              // 随机生成半径
+    double calArea() const;             
+    double calPerimeter() const;      
     void printInfo() const;
     const char* getTypeName() const;
+
+    // 文件存取
+    void save(ofstream& out) const;
+    void load(istream& in);
 
     // 子类特有接口
     double getRadius() const;

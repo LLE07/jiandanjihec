@@ -13,7 +13,6 @@ TriangleItem::~TriangleItem()
 
 void TriangleItem::randomGenerate()
 {
-    // 随机生成三边，直到能构成三角形为止（保证题目合法）
     do
     {
         m_a = rand() % 15 + 1;
@@ -41,10 +40,16 @@ double TriangleItem::calPerimeter() const
     return m_a + m_b + m_c;
 }
 
+// 打印题目
 void TriangleItem::printInfo() const
 {
-    cout << "【三角形】三边长 = " << m_a << "、" << m_b << "、" << m_c << endl;
-    cout << "请你计算这个三角形的面积和周长：" << endl;
+    cout << endl;
+    cout << "              /\\" << endl;
+    cout << "             /  \\" << endl;
+    cout << "            /    \\" << endl;
+    cout << "           /______\\" << endl;
+    cout << "【三角形】三条边长 = " << m_a << "、" << m_b << "、" << m_c << endl;
+    cout << "请你算一算：这个三角形的面积是多少？周长是多少？" << endl;
 }
 
 const char* TriangleItem::getTypeName() const
@@ -80,4 +85,17 @@ double TriangleItem::getB() const
 double TriangleItem::getC() const
 {
     return m_c;
+}
+
+// 文件存取
+void TriangleItem::save(ofstream& out) const
+{
+    out << "TRIANGLE " << m_a << ' ' << m_b << ' ' << m_c << ' ';
+    saveBase(out);
+}
+
+void TriangleItem::load(istream& in)
+{
+    in >> m_a >> m_b >> m_c;   
+    loadBase(in);
 }

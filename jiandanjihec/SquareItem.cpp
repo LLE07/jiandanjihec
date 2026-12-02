@@ -13,7 +13,7 @@ SquareItem::~SquareItem()
 void SquareItem::randomGenerate()
 {
     m_side = rand() % 20 + 1;       // 边长随机取 1-20
-    m_area = calArea();             // 生成后立即算出正确答案
+    m_area = calArea();             
     m_perimeter = calPerimeter();
 }
 
@@ -27,10 +27,17 @@ double SquareItem::calPerimeter() const
     return 4 * m_side;
 }
 
+// 打印题目
 void SquareItem::printInfo() const
 {
+    cout << endl;
+    cout << "      +----------+" << endl;
+    cout << "      |          |" << endl;
+    cout << "      |          |" << endl;
+    cout << "      |          |" << endl;
+    cout << "      +----------+" << endl;
     cout << "【正方形】边长 = " << m_side << endl;
-    cout << "请你计算这个正方形的面积和周长：" << endl;
+    cout << "请你算一算：这个正方形的面积是多少？周长是多少？" << endl;
 }
 
 const char* SquareItem::getTypeName() const
@@ -41,4 +48,17 @@ const char* SquareItem::getTypeName() const
 double SquareItem::getSide() const
 {
     return m_side;
+}
+
+// 文件存取
+void SquareItem::save(ofstream& out) const
+{
+    out << "SQUARE " << m_side << ' ';
+    saveBase(out);
+}
+
+void SquareItem::load(istream& in)
+{
+    in >> m_side;      
+    loadBase(in);      
 }
